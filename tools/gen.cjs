@@ -9,9 +9,9 @@ const UPDATED = '2026-12-15';
 const PRODUCTS = {
   kit: { name: 'CIS Contractor Kit', price: '£19', url: 'https://charlienuk.gumroad.com/l/cis-contractor-kit',
     pitch: 'Paying subcontractors every month? The <b>CIS Contractor Kit</b> keeps your subcontractor and payment records, prints every payment and deduction statement for the month in one go, and lays out your CIS300 return figures. It\'s one file that runs offline in your browser, for a one-off £19.' },
-  subbie: { name: 'CIS Subbie Kit', price: '£12', url: null,
+  subbie: { name: 'CIS Subbie Kit', price: '£12', url: 'https://charlienuk.gumroad.com/l/cis-subbie-kit',
     pitch: 'Working as a CIS subcontractor? The <b>CIS Subbie Kit</b> makes CIS and reverse-charge invoices, logs every deduction against your statements, tracks expenses and estimates your Self Assessment refund through the year. It\'s offline, with no subscription.' },
-  paid: { name: 'Construction Get Paid Kit', price: '£15', url: null,
+  paid: { name: 'Construction Get Paid Kit', price: '£15', url: 'https://charlienuk.gumroad.com/l/construction-get-paid-kit',
     pitch: 'Chasing money on a job? The <b>Construction Get Paid Kit</b> tracks each application for payment, works out every Construction Act deadline, and drafts your payment applications, notices of intention to suspend and late-payment interest claims, with a retention tracker. It\'s offline, with no subscription.' }
 };
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
