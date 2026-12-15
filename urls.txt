@@ -1,0 +1,16 @@
+https://bestgrok.github.io/cis-tools/
+https://bestgrok.github.io/cis-tools/cis-deduction-calculator/
+https://bestgrok.github.io/cis-tools/cis-payment-and-deduction-statement/
+https://bestgrok.github.io/cis-tools/cis-tax-month-calculator/
+https://bestgrok.github.io/cis-tools/guides/cis300-deadline/
+https://bestgrok.github.io/cis-tools/guides/cis-nil-return/
+https://bestgrok.github.io/cis-tools/guides/cis-deduction-materials-vat/
+https://bestgrok.github.io/cis-tools/guides/cis-payment-and-deduction-statement-template/
+https://bestgrok.github.io/cis-tools/cis-tax-refund-calculator/
+https://bestgrok.github.io/cis-tools/reverse-charge-invoice-generator/
+https://bestgrok.github.io/cis-tools/construction-payment-dates-calculator/
+https://bestgrok.github.io/cis-tools/late-payment-interest-calculator/
+https://bestgrok.github.io/cis-tools/guides/reverse-charge-vat-construction/
+https://bestgrok.github.io/cis-tools/guides/pay-less-notice/
+https://bestgrok.github.io/cis-tools/guides/
+https://bestgrok.github.io/cis-tools/about/

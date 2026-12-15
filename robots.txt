@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bestgrok.github.io/cis-tools/sitemap.xml
