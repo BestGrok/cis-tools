@@ -41,6 +41,21 @@ const out = []; const check = (n, c, extra) => out.push((c?'PASS ':'FAIL ')+n+(c
   await set('pdMode','contract'); await set('pdDue','7'); await set('pdFinal','30'); o = await txt('pdOut'); check('contract dates', o.includes('8 November 2026'), o);
   await nav('late-payment-interest-calculator/');
   await set('lDue','2026-10-01'); await set('lPaid','2026-11-15'); await set('lAmt','2400'); await set('lBase','4'); o = await txt('lOut'); check('late interest', o.includes('45') && o.includes('£35.50') && o.includes('£70.00') && o.includes('£105.50'), o);
+
+  await nav('cis-verification-checker/');
+  await set('vStart','2026-12-16'); await set('vLast',''); o = await txt('vOut'); check('verify never -> yes', o.includes('Yes: verify'), o);
+  await set('vLast','2024-05-05'); o = await txt('vOut'); check('verify in window -> no', o.includes("No: you don") && o.includes('6 April 2024'), o);
+  await set('vLast','2024-04-05'); o = await txt('vOut'); check('verify before window -> yes', o.includes('Yes: verify'), o);
+  await set('vLast',''); await ev("document.getElementById('vGroup').click()"); o = await txt('vOut'); check('verify group -> no', o.includes("No: you don"), o);
+  // internal links resolve
+  const fsx = require('fs'), pathx = require('path'); const root = pathx.join(__dirname, '..');
+  const htmls = []; (function walk(d){ for (const f of fsx.readdirSync(d)) { if (f === '.git' || f === 'node_modules') continue; const fp = pathx.join(d, f); if (fsx.statSync(fp).isDirectory()) walk(fp); else if (f.endsWith('.html')) htmls.push(fp); } })(root);
+  let broken = [];
+  for (const fp of htmls) { const h = fsx.readFileSync(fp, 'utf8'); for (const mm of h.matchAll(/href="\/cis-tools\/([^"#]*)"/g)) { let t = pathx.join(root, mm[1]); if (mm[1] === '' || mm[1].endsWith('/')) t = pathx.join(t, 'index.html'); if (!fsx.existsSync(t)) broken.push(pathx.relative(root, fp) + ' -> ' + mm[1]); } }
+  check('internal links resolve (' + htmls.length + ' html files)', broken.length === 0, broken.slice(0, 10).join(', '));
+  const smx = fsx.readFileSync(pathx.join(root, 'sitemap.xml'), 'utf8'); check('sitemap has 26 urls', (smx.match(/<loc>/g) || []).length === 26, (smx.match(/<loc>/g) || []).length);
+  const prods = {}; for (const fp of htmls) { const h = fsx.readFileSync(fp, 'utf8'); const m = h.match(/See the (CIS Contractor Kit|CIS Subbie Kit|Construction Get Paid Kit)/); if (m) prods[pathx.relative(root, fp)] = m[1]; }
+  console.log('CTA map:', JSON.stringify(prods));
   out.forEach(l=>console.log(l)); console.log(out.filter(l=>l.startsWith('FAIL')).length+' failures of '+out.length);
   ws.close(); chrome.kill(); process.exit(0);
 })().catch(e=>{ console.log('ERR', e); chrome.kill(); process.exit(1); });

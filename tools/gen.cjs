@@ -4,7 +4,7 @@ const ROOT = path.join(__dirname, '..');
 const BASE = 'https://bestgrok.github.io/cis-tools';
 const P = '/cis-tools';
 const SHOP = 'https://charlienuk.gumroad.com';
-const UPDATED = '2026-12-15';
+const UPDATED = '2026-12-16';
 /* When products 2 and 3 are live on Gumroad, put their URLs here and re-run: node tools/gen.cjs */
 const PRODUCTS = {
   kit: { name: 'CIS Contractor Kit', price: '£19', url: 'https://charlienuk.gumroad.com/l/cis-contractor-kit',
@@ -22,10 +22,20 @@ function cta(key){
   return '<aside class="cta"><p>' + p.pitch + '</p>' + link + '<p class="hint">Made by an independent UK seller. Not affiliated with HMRC.</p></aside>';
 }
 const NAV = [['', 'Home'], ['cis-deduction-calculator/', 'Deduction calculator'], ['cis-payment-and-deduction-statement/', 'Statement generator'], ['cis-tax-month-calculator/', 'Tax months & deadlines'], ['cis-tax-refund-calculator/', 'Refund estimate'], ['reverse-charge-invoice-generator/', 'Invoice generator'], ['construction-payment-dates-calculator/', 'Payment dates'], ['late-payment-interest-calculator/', 'Late payment interest']];
+/* ---- Search engine ownership verification (fill in, then run: node tools/gen.cjs) ----
+   Google Search Console: choose the "HTML tag" method and paste only the content value here,
+   e.g. GOOGLE_VERIFY = 'abc123...'. Or use the HTML file method: put the googleXXXX.html file in the repo root.
+   Bing Webmaster Tools: choose the "Meta tag" option and paste only the content value here,
+   e.g. BING_VERIFY = '1A2B3C...'. Or use the XML file option: put BingSiteAuth.xml in the repo root.
+   The tags are added to every page. */
+const GOOGLE_VERIFY = '';
+const BING_VERIFY = '';
+const VERIFY_TAGS = (GOOGLE_VERIFY ? '<meta name="google-site-verification" content="' + esc(GOOGLE_VERIFY) + '">' : '') + (BING_VERIFY ? '<meta name="msvalidate.01" content="' + esc(BING_VERIFY) + '">' : '');
 const pages = [];
 function page(o){ pages.push(o); }
 const ctx = { C, P, BASE, SHOP, PRODUCTS, cta, esc, UPDATED };
 require('./pages-cis.cjs')(page, ctx);
+require('./pages-extra.cjs')(page, ctx);
 require('./pages-more.cjs')(page, ctx);
 function render(o){
   const url = BASE + '/' + o.path;
@@ -36,7 +46,7 @@ function render(o){
   return '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + esc(o.title) + '</title><meta name="description" content="' + esc(o.desc) + '"><link rel="canonical" href="' + url + '">' +
     '<meta property="og:type" content="website"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.desc) + '"><meta property="og:url" content="' + url + '"><meta property="og:locale" content="en_GB">' +
-    '<meta name="theme-color" content="#12253f"><link rel="icon" href="' + P + '/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="' + P + '/assets/style.css">' +
+    VERIFY_TAGS + '<meta name="theme-color" content="#12253f"><link rel="icon" href="' + P + '/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="' + P + '/assets/style.css">' +
     ld.map(j => '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, '\\u003c') + '<\/script>').join('') +
     '</head><body><header class="top"><div class="in"><a class="logo" href="' + P + '/">CIS Tools UK</a><nav>' + NAV.filter(n => n[0]).map(n => '<a href="' + P + '/' + n[0] + '">' + n[1] + '</a>').join(' ') + '</nav></div></header>' +
     '<main>' + crumbs + '<h1>' + esc(o.h1) + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + o.body + (o.cta ? cta(o.cta) : '') + (o.after || '') + sources + '</main>' +

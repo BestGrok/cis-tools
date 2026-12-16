@@ -6,6 +6,16 @@ https://bestgrok.github.io/cis-tools/guides/cis300-deadline/
 https://bestgrok.github.io/cis-tools/guides/cis-nil-return/
 https://bestgrok.github.io/cis-tools/guides/cis-deduction-materials-vat/
 https://bestgrok.github.io/cis-tools/guides/cis-payment-and-deduction-statement-template/
+https://bestgrok.github.io/cis-tools/cis-verification-checker/
+https://bestgrok.github.io/cis-tools/guides/gross-payment-status/
+https://bestgrok.github.io/cis-tools/guides/cis-registration/
+https://bestgrok.github.io/cis-tools/guides/cis-limited-company-vs-sole-trader/
+https://bestgrok.github.io/cis-tools/guides/cis-self-assessment/
+https://bestgrok.github.io/cis-tools/guides/cis-deemed-contractors/
+https://bestgrok.github.io/cis-tools/guides/cis-penalties/
+https://bestgrok.github.io/cis-tools/guides/construction-retention/
+https://bestgrok.github.io/cis-tools/guides/application-for-payment/
+https://bestgrok.github.io/cis-tools/guides/construction-adjudication/
 https://bestgrok.github.io/cis-tools/cis-tax-refund-calculator/
 https://bestgrok.github.io/cis-tools/reverse-charge-invoice-generator/
 https://bestgrok.github.io/cis-tools/construction-payment-dates-calculator/
