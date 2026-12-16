@@ -43,6 +43,8 @@ const guideList = [
   ['guides/reverse-charge-vat-construction/', 'Domestic reverse charge VAT for construction: when it applies, and invoice wording'],
   ['guides/pay-less-notice/', 'Payment notices, pay less notices and the right to suspend, explained']
 ];
+toolList.push(['cis-verification-checker/', 'CIS verification checker', 'Do you need to verify this subcontractor before paying them?']);
+guideList.push(['guides/cis-registration/', 'CIS registration for subcontractors and contractors'], ['guides/gross-payment-status/', 'Gross payment status: who qualifies and how to apply'], ['guides/cis-limited-company-vs-sole-trader/', 'CIS for limited companies vs sole traders'], ['guides/cis-self-assessment/', 'CIS and Self Assessment for subcontractors'], ['guides/cis-deemed-contractors/', 'Deemed contractors: the £3 million rule'], ['guides/cis-penalties/', 'CIS penalties for contractors'], ['guides/construction-retention/', 'Retention in construction: how it works and when you get it back'], ['guides/application-for-payment/', 'Applications for payment in construction'], ['guides/construction-adjudication/', 'Construction adjudication: payment disputes']);
 X.toolList = toolList; X.guideList = guideList;
 
 page({ path: '', title: 'Free CIS Calculators & Guides for UK Contractors and Subcontractors | CIS Tools UK', desc: 'Free CIS deduction calculator, payment and deduction statement generator, CIS300 deadline calculator, refund estimator and plain-English guides based on HMRC CIS340.', h1: 'Free CIS tools for UK construction businesses', crumb: 'Home',

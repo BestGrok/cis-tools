@@ -182,7 +182,4 @@ page({ path: 'guides/construction-adjudication/', title: 'Construction Adjudicat
     rel([['guides/pay-less-notice/', 'Payment and pay less notices'], ['guides/construction-retention/', 'Retention'], ['late-payment-interest-calculator/', 'Late payment interest calculator']]),
   cta: 'paid', jsonld: [article('Construction adjudication', 'Construction adjudication explained.', 'guides/construction-adjudication/'), faq(jq)], sources: [S.act108, S.act111, S.act] });
 
-/* register new pages in lists */
-X.toolList.push(['cis-verification-checker/', 'CIS verification checker', 'Do you need to verify this subcontractor before paying them?']);
-X.guideList.push(['guides/cis-registration/', 'CIS registration for subcontractors and contractors'], ['guides/gross-payment-status/', 'Gross payment status: who qualifies and how to apply'], ['guides/cis-limited-company-vs-sole-trader/', 'CIS for limited companies vs sole traders'], ['guides/cis-self-assessment/', 'CIS and Self Assessment for subcontractors'], ['guides/cis-deemed-contractors/', 'Deemed contractors: the £3 million rule'], ['guides/cis-penalties/', 'CIS penalties for contractors'], ['guides/construction-retention/', 'Retention in construction: how it works and when you get it back'], ['guides/application-for-payment/', 'Applications for payment in construction'], ['guides/construction-adjudication/', 'Construction adjudication: payment disputes']);
 };
