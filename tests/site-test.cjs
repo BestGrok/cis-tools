@@ -53,7 +53,7 @@ const out = []; const check = (n, c, extra) => out.push((c?'PASS ':'FAIL ')+n+(c
   let broken = [];
   for (const fp of htmls) { const h = fsx.readFileSync(fp, 'utf8'); for (const mm of h.matchAll(/href="\/cis-tools\/([^"#]*)"/g)) { let t = pathx.join(root, mm[1]); if (mm[1] === '' || mm[1].endsWith('/')) t = pathx.join(t, 'index.html'); if (!fsx.existsSync(t)) broken.push(pathx.relative(root, fp) + ' -> ' + mm[1]); } }
   check('internal links resolve (' + htmls.length + ' html files)', broken.length === 0, broken.slice(0, 10).join(', '));
-  const smx = fsx.readFileSync(pathx.join(root, 'sitemap.xml'), 'utf8'); check('sitemap has 26 urls', (smx.match(/<loc>/g) || []).length === 26, (smx.match(/<loc>/g) || []).length);
+  const smx = fsx.readFileSync(pathx.join(root, 'sitemap.xml'), 'utf8'); check('sitemap has 27 urls', (smx.match(/<loc>/g) || []).length === 27, (smx.match(/<loc>/g) || []).length);
   const prods = {}; for (const fp of htmls) { const h = fsx.readFileSync(fp, 'utf8'); const m = h.match(/See the (CIS Contractor Kit|CIS Subbie Kit|Construction Get Paid Kit)/); if (m) prods[pathx.relative(root, fp)] = m[1]; }
   console.log('CTA map:', JSON.stringify(prods));
   out.forEach(l=>console.log(l)); console.log(out.filter(l=>l.startsWith('FAIL')).length+' failures of '+out.length);

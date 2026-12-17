@@ -4,7 +4,7 @@ const ROOT = path.join(__dirname, '..');
 const BASE = 'https://bestgrok.github.io/cis-tools';
 const P = '/cis-tools';
 const SHOP = 'https://charlienuk.gumroad.com';
-const UPDATED = '2026-12-16';
+const UPDATED = '2026-12-17';
 /* When products 2 and 3 are live on Gumroad, put their URLs here and re-run: node tools/gen.cjs */
 const PRODUCTS = {
   kit: { name: 'CIS Contractor Kit', price: '£19', url: 'https://charlienuk.gumroad.com/l/cis-contractor-kit',
@@ -21,7 +21,7 @@ function cta(key){
                      : '<a class="btn" href="' + SHOP + '" rel="noopener">Browse the shop on Gumroad</a>';
   return '<aside class="cta"><p>' + p.pitch + '</p>' + link + '<p class="hint">Made by an independent UK seller. Not affiliated with HMRC.</p></aside>';
 }
-const NAV = [['', 'Home'], ['cis-deduction-calculator/', 'Deduction calculator'], ['cis-payment-and-deduction-statement/', 'Statement generator'], ['cis-tax-month-calculator/', 'Tax months & deadlines'], ['cis-tax-refund-calculator/', 'Refund estimate'], ['reverse-charge-invoice-generator/', 'Invoice generator'], ['construction-payment-dates-calculator/', 'Payment dates'], ['late-payment-interest-calculator/', 'Late payment interest']];
+const NAV = [['', 'Home'], ['cis-deduction-calculator/', 'Deduction calculator'], ['cis-payment-and-deduction-statement/', 'Statement generator'], ['cis-tax-month-calculator/', 'Tax months & deadlines'], ['cis-tax-refund-calculator/', 'Refund estimate'], ['reverse-charge-invoice-generator/', 'Invoice generator'], ['construction-payment-dates-calculator/', 'Payment dates'], ['late-payment-interest-calculator/', 'Late payment interest'], ['late-payment-demand-letter/', 'Late payment letter']];
 /* ---- Search engine ownership verification (fill in, then run: node tools/gen.cjs) ----
    Google Search Console: choose the "HTML tag" method and paste only the content value here,
    e.g. GOOGLE_VERIFY = 'abc123...'. Or use the HTML file method: put the googleXXXX.html file in the repo root.
@@ -31,12 +31,25 @@ const NAV = [['', 'Home'], ['cis-deduction-calculator/', 'Deduction calculator']
 const GOOGLE_VERIFY = '';
 const BING_VERIFY = '';
 const VERIFY_TAGS = (GOOGLE_VERIFY ? '<meta name="google-site-verification" content="' + esc(GOOGLE_VERIFY) + '">' : '') + (BING_VERIFY ? '<meta name="msvalidate.01" content="' + esc(BING_VERIFY) + '">' : '');
+
+const REL = [
+  ['cis-deduction-calculator/', 'CIS deduction calculator'], ['cis-payment-and-deduction-statement/', 'CIS statement generator'], ['cis-tax-month-calculator/', 'CIS tax month and deadline calculator'],
+  ['cis-verification-checker/', 'CIS verification checker'], ['cis-tax-refund-calculator/', 'CIS refund estimator'], ['reverse-charge-invoice-generator/', 'CIS and reverse-charge invoice generator'],
+  ['construction-payment-dates-calculator/', 'Construction Act payment dates calculator'], ['late-payment-interest-calculator/', 'Late payment interest calculator'], ['late-payment-demand-letter/', 'Late payment demand letter generator'],
+  ['guides/cis300-deadline/', 'CIS300 deadlines 2026/27'], ['guides/cis-nil-return/', 'CIS nil returns'], ['guides/construction-retention/', 'Construction retention'], ['guides/application-for-payment/', 'Applications for payment'], ['guides/', 'All guides']
+];
+function related(o){
+  if (o.path === '404.html') return '';
+  const links = REL.filter(r => r[0] !== o.path && !o.body.includes('href="' + P + '/' + r[0] + '"')).slice(0, 8);
+  return '<nav class="related noprint" aria-label="Related tools"><h2>More free tools and guides</h2><ul>' + links.map(r => '<li><a href="' + P + '/' + r[0] + '">' + r[1] + '</a></li>').join('') + '</ul></nav>';
+}
 const pages = [];
 function page(o){ pages.push(o); }
 const ctx = { C, P, BASE, SHOP, PRODUCTS, cta, esc, UPDATED };
 require('./pages-cis.cjs')(page, ctx);
 require('./pages-extra.cjs')(page, ctx);
 require('./pages-more.cjs')(page, ctx);
+require('./pages-demand.cjs')(page, ctx);
 function render(o){
   const url = BASE + '/' + o.path;
   const crumbs = o.path ? '<div class="crumb"><a href="' + P + '/">CIS Tools UK</a> › ' + esc(o.crumb || o.h1) + '</div>' : '';
@@ -49,7 +62,7 @@ function render(o){
     VERIFY_TAGS + '<meta name="theme-color" content="#12253f"><link rel="icon" href="' + P + '/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="' + P + '/assets/style.css">' +
     ld.map(j => '<script type="application/ld+json">' + JSON.stringify(j).replace(/</g, '\\u003c') + '<\/script>').join('') +
     '</head><body><header class="top"><div class="in"><a class="logo" href="' + P + '/">CIS Tools UK</a><nav>' + NAV.filter(n => n[0]).map(n => '<a href="' + P + '/' + n[0] + '">' + n[1] + '</a>').join(' ') + '</nav></div></header>' +
-    '<main>' + crumbs + '<h1>' + esc(o.h1) + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + o.body + (o.cta ? cta(o.cta) : '') + (o.after || '') + sources + '</main>' +
+    '<main>' + crumbs + '<h1>' + esc(o.h1) + '</h1>' + (o.lead ? '<p class="lead">' + o.lead + '</p>' : '') + o.body + (o.cta ? cta(o.cta) : '') + (o.after || '') + related(o) + sources + '</main>' +
     '<footer><div class="in"><p>Free tools for UK construction businesses. These calculators are a guide, not tax or legal advice. They aren\'t affiliated with or endorsed by HMRC. Nothing you type is sent anywhere: the calculations run in your browser, and the site uses no cookies or tracking.</p><p><a href="' + P + '/guides/">Guides</a> · <a href="' + P + '/about/">About and sources</a> · <a href="' + SHOP + '" rel="noopener">Shop</a> · Last checked ' + C.longDate(C.parseDate(UPDATED)) + '</p></div></footer>' +
     (o.script ? '<script src="' + P + '/assets/cis.js"><\/script><script src="' + P + '/assets/ui.js"><\/script><script>' + o.script + '<\/script>' : '') +
     '</body></html>\n';

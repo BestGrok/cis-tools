@@ -17,3 +17,5 @@ button.sec{background:#fff;color:var(--brand)}.out{margin-top:14px}.res{border-c
 .lines td{padding:3px}.lines input,.lines select{padding:6px}.x{background:#fff;color:var(--bad);border-color:#e3b4b0;padding:5px 9px}
 @media (max-width:600px){h1{font-size:23px}main{padding:12px}.card{padding:12px}.lines{font-size:14px}}
 @media print{header.top,footer,.noprint,.cta,.crumb,form,.card.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.doc{border:none;padding:0;max-width:none}}
+
+.related{border-top:1px solid var(--line);margin-top:26px;padding-top:6px}.related ul{columns:2;padding-left:18px}@media (max-width:600px){.related ul{columns:1}}
