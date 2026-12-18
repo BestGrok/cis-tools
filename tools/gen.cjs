@@ -4,7 +4,7 @@ const ROOT = path.join(__dirname, '..');
 const BASE = 'https://bestgrok.github.io/cis-tools';
 const P = '/cis-tools';
 const SHOP = 'https://charlienuk.gumroad.com';
-const UPDATED = '2026-12-17';
+const UPDATED = '2026-12-18';
 /* When products 2 and 3 are live on Gumroad, put their URLs here and re-run: node tools/gen.cjs */
 const PRODUCTS = {
   kit: { name: 'CIS Contractor Kit', price: '£19', url: 'https://charlienuk.gumroad.com/l/cis-contractor-kit',
@@ -35,7 +35,7 @@ const VERIFY_TAGS = (GOOGLE_VERIFY ? '<meta name="google-site-verification" cont
 const REL = [
   ['cis-deduction-calculator/', 'CIS deduction calculator'], ['cis-payment-and-deduction-statement/', 'CIS statement generator'], ['cis-tax-month-calculator/', 'CIS tax month and deadline calculator'],
   ['cis-verification-checker/', 'CIS verification checker'], ['cis-tax-refund-calculator/', 'CIS refund estimator'], ['reverse-charge-invoice-generator/', 'CIS and reverse-charge invoice generator'],
-  ['construction-payment-dates-calculator/', 'Construction Act payment dates calculator'], ['late-payment-interest-calculator/', 'Late payment interest calculator'], ['late-payment-demand-letter/', 'Late payment demand letter generator'],
+  ['construction-payment-dates-calculator/', 'Construction Act payment dates calculator'], ['late-payment-interest-calculator/', 'Late payment interest calculator'], ['late-payment-demand-letter/', 'Late payment demand letter generator'], ['cis300-monthly-return-worksheet/', 'CIS300 monthly return worksheet'],
   ['guides/cis300-deadline/', 'CIS300 deadlines 2026/27'], ['guides/cis-nil-return/', 'CIS nil returns'], ['guides/construction-retention/', 'Construction retention'], ['guides/application-for-payment/', 'Applications for payment'], ['guides/', 'All guides']
 ];
 function related(o){
@@ -50,6 +50,7 @@ require('./pages-cis.cjs')(page, ctx);
 require('./pages-extra.cjs')(page, ctx);
 require('./pages-more.cjs')(page, ctx);
 require('./pages-demand.cjs')(page, ctx);
+require('./pages-worksheet.cjs')(page, ctx);
 function render(o){
   const url = BASE + '/' + o.path;
   const crumbs = o.path ? '<div class="crumb"><a href="' + P + '/">CIS Tools UK</a> › ' + esc(o.crumb || o.h1) + '</div>' : '';

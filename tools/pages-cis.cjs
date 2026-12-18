@@ -33,7 +33,8 @@ const toolList = [
   ['cis-tax-refund-calculator/', 'CIS tax refund estimator (subcontractors)', 'Estimate how much of your CIS deductions you may get back through Self Assessment.'],
   ['reverse-charge-invoice-generator/', 'CIS and reverse-charge invoice generator', 'Make a subcontractor invoice with the CIS deduction and the correct reverse-charge VAT wording.'],
   ['construction-payment-dates-calculator/', 'Construction Act payment dates calculator', 'Due date, final date for payment, pay less notice and suspension dates.'],
-  ['late-payment-interest-calculator/', 'Late payment interest calculator', 'Statutory interest (8% plus base rate) and the fixed sum you can claim on a late invoice.']
+  ['late-payment-interest-calculator/', 'Late payment interest calculator', 'Statutory interest (8% plus base rate) and the fixed sum you can claim on a late invoice.'],
+  ['cis300-monthly-return-worksheet/', 'CIS300 monthly return worksheet', 'List the subcontractors you paid in a tax month and get the deductions, totals and deadlines for your return.']
 ];
 const guideList = [
   ['guides/cis300-deadline/', 'CIS300 deadlines: return, statement and payment dates for 2026/27'],

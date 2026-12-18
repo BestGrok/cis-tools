@@ -25,3 +25,4 @@ https://bestgrok.github.io/cis-tools/guides/pay-less-notice/
 https://bestgrok.github.io/cis-tools/guides/
 https://bestgrok.github.io/cis-tools/about/
 https://bestgrok.github.io/cis-tools/late-payment-demand-letter/
+https://bestgrok.github.io/cis-tools/cis300-monthly-return-worksheet/
